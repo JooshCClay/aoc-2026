@@ -20,7 +20,7 @@ const sortedIdCountTuples = [...idCountMap].sort((lhsEntry, rhsEntry) => lhsEntr
 
 // Multiply together the 3 most frequent IDs.
 let mostFrequentProduct = 1;
-for (let index = sortedIdCountTuples.length - 1; index >= 0 && index > sortedIdCountTuples.length - 4; index--) {
+for (let index = sortedIdCountTuples.length - 1; index > sortedIdCountTuples.length - 4 && index >= 0; index--) {
     mostFrequentProduct *= sortedIdCountTuples[index][0];
 }
 console.log("Part 1 answer:", mostFrequentProduct);
