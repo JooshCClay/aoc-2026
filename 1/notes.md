@@ -12,7 +12,7 @@ const ID_LIST = document.querySelector("pre").innerText.split("\n");
 Then we need some way of associating IDs with their counts, which is most easily (and efficiently) done with a Map: 
 
 ```js
-// Construct a Map from ID (as a number) -> count.
+// Construct a Map from ID -> count.
 const idCountMap = new Map();
 for (const id of ID_LIST) {
     const count = idCountMap.getOrInsert(id, 0);
