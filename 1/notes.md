@@ -79,7 +79,7 @@ const idCountMap = new Map();
 for (const id of ID_LIST) {
     // Only include actual IDs (no empty string!).      // <---- (replace with these)
     if (id) {                                           // <----
-        let idVal = parseInt(id);                       // <----
+        const idVal = parseInt(id);                       // <----
         const count = idCountMap.getOrInsert(idVal, 0); // <----
         idCountMap.set(idVal, count + 1);               // <----
     }                                                   // <----
