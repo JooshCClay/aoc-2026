@@ -26,6 +26,8 @@ for (const maxCount of [...countToIdsMap.keys()].sort().reverse()) {
 
 console.log("Part 1 answer:", mostFrequentIds.reduce((acc, val) => acc * val, 1));
 
+
+
 const leastFrequentIds = [];
 
 for (const minCount of [...countToIdsMap.keys()].sort()) {

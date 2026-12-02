@@ -47,6 +47,8 @@ for (let index = sortedIdCountTuples.length - 1; idCount < 3 && index >= 0; inde
 }
 console.log("Part 1 answer:", mostFrequentProduct);
 
+
+
 // Multiply together the 3 least frequent IDs.
 let leastFrequentProduct = 1;
 idCount = 0;

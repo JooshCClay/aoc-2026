@@ -133,6 +133,8 @@ function multiply3MostFrequentIds(node, acc = 1, idCount = 0) {
 }
 console.log("Part 1 answer:", multiply3MostFrequentIds(avlTreeRoot).acc);
 
+
+
 // Multiply together the 3 least frequent IDs (via inorder traversal).
 function multiply3LeastFrequentIds(node, acc = 1, idCount = 0) {
     if (node && idCount < 3) {
