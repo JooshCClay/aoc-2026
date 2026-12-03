@@ -44,9 +44,9 @@ for (const instruction of PROGRAM) {
 //  based on indices, so we move the counts into an array.
 // We could've done this while iterating the input, but that's a *lot* more
 //  repeated conversions from instruction to index, which is slightly slower.
-const instructionCounts = [];
+const instructionCounts = new Array(BASIS);
 for (let index = 0; index < BASIS; index++) {
-    instructionCounts.push(instructionCountsMap[INSTRUCTION_SET[index]]);
+    instructionCounts[index] = instructionCountsMap[INSTRUCTION_SET[index]];
 }
 
 // Immediately add the starting instruction's contribution and step through
@@ -59,7 +59,7 @@ let yetToSeeNonStartingInstruction = true;
 for (let index = 1; index < BASIS; index++) {
     const count = instructionCounts[index];
 
-    // Because we already assume transition contributions, this handles: 
+    // Because we already assume transition contributions, this handles:
     //  1. Any repeated instructions' maximal 6 contributions (if count > 1).
     //  2. Not double-counting already-assumed transition contributions
     //     (if count >= 1).

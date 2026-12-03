@@ -44,14 +44,7 @@ const PROGRAM = document.querySelector("pre").innerText.trim();
 //  step = ([roygbv] - distance) % 6
 //  if step <= 0: step += 6
 
-const STEP_MAP = {
-    r: 0,
-    o: 1,
-    y: 2,
-    g: 3,
-    b: 4,
-    v: 5,
-};
+const STEP_MAP = {r: 0, o: 1, y: 2, g: 3, b: 4, v: 5};
 
 let totalDistance = 0;
 for (const instruction of PROGRAM) {
@@ -112,14 +105,7 @@ console.log("Part 1 answer:", totalDistance);
 // Added-back steps: 5 - ceil(log2([bitwiseSum + 1]))
 //  (Usually we might floor the result of a log, but we can't log(0), so we need to add first and ceiling the result.)
 
-const instructionCounts = {
-    r: 0,
-    o: 0,
-    y: 0,
-    g: 0,
-    b: 0,
-    v: 0,
-};
+const instructionCounts = {r: 0, o: 0, y: 0, g: 0, b: 0, v: 0};
 for (const instruction of PROGRAM) {
     instructionCounts[instruction]++;
 }
