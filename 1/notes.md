@@ -2,14 +2,14 @@
 
 ## Part 1
 
-First, to get the input into code, we can just grab the text content from the page and split it on newlines: 
+First, to get the input into code, we can just grab the text content from the page and split it on newlines:
 
 ```js
 // Convert input into an array of string IDs.
 const ID_LIST = document.querySelector("pre").innerText.split("\n");
 ```
 
-Then we need some way of associating IDs with their counts, which is most easily (and efficiently\*) done with a Map: 
+Then we need some way of associating IDs with their counts, which is most easily (and efficiently\*) done with a Map:
 
 ```js
 // Construct a Map from ID -> count.
@@ -55,13 +55,13 @@ for (let index = 0; index < 3 && index < sortedIdCountTuples.length; index++) {
 console.log("Part 2 answer:", leastFrequentProduct);
 ```
 
-And running this reveals the answer to be... 0? I wouldn't imagine an ID of 0 is in the answer, so we must've done something wrong. Let's log the IDs we're multiplying: 
+And running this reveals the answer to be... 0? I wouldn't imagine an ID of 0 is in the answer, so we must've done something wrong. Let's log the IDs we're multiplying:
 
 ```js
 // Multiply together the 3 least frequent IDs.
 let leastFrequentProduct = 1;
 for (let index = 0; index < 3 && index < sortedIdCountTuples.length; index++) {
-    console.log(sortedIdCountTuples[index][0]); // Let's see...                    <---- (add this)
+    console.log(sortedIdCountTuples[index][0]); // Let's see...                 // <---- (add)
     leastFrequentProduct *= sortedIdCountTuples[index][0];
 }
 console.log("Part 2 answer:", leastFrequentProduct);
@@ -73,13 +73,13 @@ console.log("Part 2 answer:", leastFrequentProduct);
 <empty string>
 ```
 
-Ah. Looks like my quick and easy method for grabbing the data is introducing an empty string into the ID list! Let's fix that, and while we're at it let's also convert the IDs into numbers. JavaScript was parsing them from strings because we happened to be doing a numeric-only operation (multiplication), but we really should be explicit that they are numbers: 
+Ah. Looks like my quick and easy method for grabbing the data is introducing an empty string into the ID list! Let's fix that, and while we're at it let's also convert the IDs into numbers. JavaScript was parsing them from strings because we happened to be doing a numeric-only operation (multiplication), but we really should be explicit that they are numbers:
 
 ```js
 // Construct a Map from ID (as a number) -> count.
 const idCountMap = new Map();
 for (const id of ID_LIST) {
-    // Only include actual IDs (no empty string!).      // <---- (replace with these)
+    // Only include actual IDs (no empty string!).      // <---- (replace)
     if (id) {                                           // <----
         const idVal = parseInt(id);                     // <----
         const count = idCountMap.getOrInsert(idVal, 0); // <----
