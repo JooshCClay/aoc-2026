@@ -42,7 +42,7 @@ for (let index = 1; index < BASIS; index++) {
 // Identify the maximum offset based on our input.
 let maxOffset = 0;
 for (const instruction of PROGRAM) {
-    if (offsetMap[instruction] > maxOffset) { ``
+    if (offsetMap[instruction] > maxOffset) {
         maxOffset = offsetMap[instruction];
         if (maxOffset === BASIS - 1) break;
     }
