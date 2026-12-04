@@ -97,7 +97,7 @@ for (let rowAIndex = 0; rowAIndex < TREE_LOCATIONS.length; rowAIndex++) {
                     if (rowCIndex < TREE_LOCATIONS.length) {
                         if (TREE_LOCATIONS[rowCIndex].set.has(treeBRowIndex - downLength)) {
                             const rowDIndex = overLength + rowAIndex;
-                            if (TREE_LOCATIONS[rowDIndex].set.has(treeARowIndex - downLength /* Fire time writing this, I erroneously subtracted overLength instead. */)) {
+                            if (TREE_LOCATIONS[rowDIndex].set.has(treeARowIndex - downLength /* First time writing this, I erroneously subtracted overLength instead. */)) {
                                 rotatedSquareCount++;
                             }
                         }
